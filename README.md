@@ -15,17 +15,17 @@ Production-style multi-node **IoT device firmware** for **Seeed Studio XIAO ESP3
 ```mermaid
 flowchart TB
     subgraph N1["Node 1: Sensor & Local Actuators (USB Powered)"]
-        BMP["BMP280 (I2C 0x76/0x77)\nTemp, Pressure, Altitude"] --> ESP1["XIAO ESP32-S3\nv1.0.0 -> OTA v1.1.0"]
+        BMP["BMP280 (I2C 0x76/0x77)<br/>Temp, Pressure, Altitude"] --> ESP1["XIAO ESP32-S3<br/>v1.0.0 -> OTA v1.1.0"]
         ESP1 --> LEDS["Red LED (D0) & Green LED (D1)"]
     end
 
     subgraph N2["Node 2: Remote Alert Unit (1S LiPo Battery)"]
-        ESP2["XIAO ESP32-S3\nv1.0.0"] --> BUZ["Active Buzzer (D0)"]
+        ESP2["XIAO ESP32-S3<br/>v1.0.0"] --> BUZ["Active Buzzer (D0)"]
         ESP2 --> LAMP["Onboard LED (GPIO 21)"]
     end
 
-    ESP1 <-->|"MQTT TLS :8883\nISRG Root X1 CA"| BROKER["IoT Platform\nTelemetry, Desired, RPC, OTA, ECA Rules"]
-    ESP2 <-->|"MQTT TLS :8883\nISRG Root X1 CA"| BROKER
+    ESP1 <-->|"MQTT TLS :8883<br/>ISRG Root X1 CA"| BROKER["IoT Platform<br/>Telemetry, Desired, RPC, OTA, ECA Rules"]
+    ESP2 <-->|"MQTT TLS :8883<br/>ISRG Root X1 CA"| BROKER
     BROKER -->|"HTTPS Binary Download"| ESP1
 ```
 
